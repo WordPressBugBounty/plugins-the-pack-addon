@@ -66,7 +66,37 @@ class Query_Control {
      * @return array
      * @throws \Exception
      */
+    /**
+     * These lookups only serve the Elementor editor. Require an editor-level
+     * capability, and list_users before returning user names or emails.
+     *
+     * @param array $data Request data.
+     * @throws \Exception When the current user is not allowed.
+     */
+    private function check_request_permissions( $data ) {
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            throw new \Exception( 'Access denied.' );
+        }
+
+        $objects = [];
+        if ( isset( $data['filter_type'] ) ) {
+            $objects[] = $data['filter_type'];
+        }
+        if ( isset( $data['autocomplete']['object'] ) ) {
+            $objects[] = $data['autocomplete']['object'];
+        }
+        if ( isset( $data['get_titles']['object'] ) ) {
+            $objects[] = $data['get_titles']['object'];
+        }
+
+        if ( array_intersect( $objects, [ 'author', 'user', 'users' ] ) && ! current_user_can( 'list_users' ) ) {
+            throw new \Exception( 'Access denied.' );
+        }
+    }
+
     public function ajax_posts_filter_autocomplete( array $data ) {
+
+        $this->check_request_permissions( $data );
 
         if(!empty($data['autocomplete'])){
             return $this->ajax_posts_filter_autocomplete_new($data);
@@ -272,6 +302,8 @@ class Query_Control {
     }
 
     public function ajax_posts_control_value_titles( $request ) {
+
+        $this->check_request_permissions( (array) $request );
 
         if(!empty($request['get_titles'])){
             return $this->ajax_posts_control_value_titles_new($request);

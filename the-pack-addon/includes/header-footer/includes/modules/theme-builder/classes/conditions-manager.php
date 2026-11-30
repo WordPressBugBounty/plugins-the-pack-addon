@@ -89,17 +89,40 @@ class Conditions_Manager {
 		$ajax_manager->register_ajax_action( 'lakit_theme_builder_conditions_check_conflicts', [ $this, 'ajax_check_conditions_conflicts' ] );
 	}
 
+	/**
+	 * Make sure the current user may edit the given theme-builder template.
+	 *
+	 * @param int $post_id Template ID.
+	 * @throws \Exception When the template does not exist or the user cannot edit it.
+	 */
+	private function check_template_permissions( $post_id ) {
+		$post_id = absint( $post_id );
+		$document = $post_id ? Module::instance()->get_document( $post_id ) : null;
+
+		if ( empty( $document ) ) {
+			//phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			throw new \Exception( 'Document not found.' );
+		}
+
+		if ( ! current_user_can( 'edit_post', $post_id ) || ! $document->is_editable_by_current_user() ) {
+			//phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			throw new \Exception( 'Access denied.' );
+		}
+	}
+
 	public function ajax_check_conditions_conflicts( $request ) {
-		$post_id = intval( $request['editor_post_id'] );
-		$condition = $request['condition'];
+		$post_id = isset( $request['editor_post_id'] ) ? absint( $request['editor_post_id'] ) : 0;
+		$this->check_template_permissions( $post_id );
+
+		$condition = isset( $request['condition'] ) && is_array( $request['condition'] ) ? $request['condition'] : [];
 
 		unset( $condition['_id'] );
 
-		$condition = rtrim( implode( '/', $condition ), '/' );
+		$condition = rtrim( implode( '/', array_map( 'sanitize_text_field', $condition ) ), '/' );
 
 		$conflicted = array_map( function ( $conflict ) {
 			return sprintf(
-				'<a href="%s" target="_blank">%s</a>', $conflict['edit_url'], $conflict['template_title']
+				'<a href="%s" target="_blank">%s</a>', esc_url( $conflict['edit_url'] ), esc_html( $conflict['template_title'] )
 			);
 		}, $this->get_conditions_conflicts( $post_id, $condition ) );
 
@@ -161,10 +184,18 @@ class Conditions_Manager {
 	}
 
 	public function ajax_save_theme_template_conditions( $request ) {
-		if ( ! isset( $request['conditions'] ) ) {
-			$request['conditions'] = [];
+		$post_id = isset( $request['editor_post_id'] ) ? absint( $request['editor_post_id'] ) : 0;
+		$this->check_template_permissions( $post_id );
+
+		$conditions = [];
+		if ( isset( $request['conditions'] ) && is_array( $request['conditions'] ) ) {
+			foreach ( $request['conditions'] as $condition ) {
+				if ( is_array( $condition ) ) {
+					$conditions[] = array_map( 'sanitize_text_field', array_filter( $condition, 'is_scalar' ) );
+				}
+			}
 		}
-		$is_saved = $this->save_conditions( $request['editor_post_id'], $request['conditions'] );
+		$is_saved = $this->save_conditions( $post_id, $conditions );
 
 		if ( ! $is_saved ) {
 			//phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped

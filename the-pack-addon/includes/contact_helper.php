@@ -175,6 +175,16 @@ function thepack_process_contact_form()
         $invalid = (!empty($field['required']) && '' === trim($value))
             || ('email' === $type && '' !== $value && !is_email($value));
 
+        // A select answer must be one of the configured options. The first
+        // option is the placeholder and is printed with an empty value.
+        if ('select' === $type && '' !== $value) {
+            $options = isset($field['field_options']) ? explode('|', (string) $field['field_options']) : [];
+            $options = array_map('trim', array_map('sanitize_textarea_field', array_slice($options, 1)));
+            if (!in_array(trim($value), $options, true)) {
+                $invalid = true;
+            }
+        }
+
         if ($invalid) {
             $has_error = true;
             $data_mess[] = ['id' => $field_id, 'required' => 'yes'];

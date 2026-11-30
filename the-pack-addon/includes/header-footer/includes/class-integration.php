@@ -48,8 +48,6 @@ if ( ! class_exists( 'ThePack_Kit_Integration' ) ) {
 
             add_action( 'wp_enqueue_scripts', array( $this, 'frontend_enqueue' ) );
 
-            add_action('thepack-kit/ajax/register_actions', [ $this, 'register_ajax_actions' ] );
-
 
 		}
 
@@ -151,14 +149,6 @@ if ( ! class_exists( 'ThePack_Kit_Integration' ) ) {
 				self::$instance = new self();
 			}
 			return self::$instance;
-		}
-
-
-		/**
-		 * @param Thepack_Kit_Ajax_Manager $ajax_manager
-		 */
-		public function register_ajax_actions( $ajax_manager ){
-			$ajax_manager->register_ajax_action( 'elementor_template', [ $this, 'ajax_get_elementor_template' ] );
 		}
 
 	}

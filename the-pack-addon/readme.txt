@@ -3,7 +3,7 @@ Contributors: webangon
 Tags:addons, elementor, elementor widgets, header footer,template library
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 2.1.8
+Stable tag: 2.1.9
 Requires PHP: 7.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -90,6 +90,13 @@ Yes. I wrote The Pack, and I also take on paid custom work: new features built a
 
 == Changelog ==
 
+= 2.1.9 =
+* Security: Fixed missing authorization in the theme-builder `lakit_theme_builder_save_conditions` editor action, which let any logged-in user (Subscriber+) change or remove the display conditions of header, footer and popup templates. The action now requires permission to edit the template.
+* Security: The `lakit_theme_builder_conditions_check_conflicts` action now requires the same permission, and its template links are escaped.
+* Security: The query-control autocomplete and title lookups now require the `edit_posts` capability, and user/author lookups (names and emails) require `list_users`.
+* Security: Contact form select answers must match one of the configured options.
+* Fix: Removed the unused `elementor_template` AJAX action, which pointed to a missing callback.
+
 = 2.1.8 =
 * Security: Fixed unauthenticated arbitrary email sending through the Contact Form widget (`tp_process_form` AJAX action). The recipient, subject and response messages are no longer sent from the browser; the server reads them from the saved widget settings.
 * Security: Contact form submissions are checked against the configured fields, values are escaped in the email body, recipients are validated with `is_email()`, and submissions are rate limited per visitor.
@@ -105,6 +112,9 @@ Yes. I wrote The Pack, and I also take on paid custom work: new features built a
 
 
 == Upgrade Notice ==
+
+= 2.1.9 =
+Security release. Fixes missing authorization in the theme-builder display conditions. Update immediately.
 
 = 2.1.8 =
 Security release. Fixes unauthenticated email sending through the Contact Form widget. Update immediately.

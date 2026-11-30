@@ -7,7 +7,7 @@ Author: Webangon
 Author URI: https://webangon.com
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
-Version: 2.1.8
+Version: 2.1.9
 Text Domain: the-pack-addon
 Domain Path: /languages/
 Elementor tested up to: 4.1
@@ -58,7 +58,7 @@ if (!class_exists('thepack_elementor_addon_widget')) {
             //$plugin_data = get_plugin_data( __FILE__ );
 
             if (!defined('THE_PACK_PLUGIN_VERSION')) {
-                define('THE_PACK_PLUGIN_VERSION', '2.1.8');
+                define('THE_PACK_PLUGIN_VERSION', '2.1.9');
             }
 
             if (!defined('THE_PACK_PLUGIN_DIR')) {

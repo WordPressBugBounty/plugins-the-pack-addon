@@ -6,7 +6,7 @@ $data = [
     'required' => $element['required'],
 ];
 
-$output = '<div data-xld =\'' . wp_json_encode($data) . '\' class="item elementor-repeater-item-' . $element['_id'] . '"><select placeholder="' . $element['placeholder'] . '" class="tp-input" name="' . $element['field_label'] . '" type="select">
+$output = '<div data-xld =\'' . esc_attr(wp_json_encode($data)) . '\' class="item elementor-repeater-item-' . esc_attr($element['_id']) . '"><select placeholder="' . esc_attr($element['placeholder']) . '" class="tp-input" name="' . esc_attr($element['field_label']) . '" type="select">
     %1$s
 </select></div>';
 
@@ -20,7 +20,7 @@ foreach ($options as $option) {
     } else {
         $out = '<option value="%1$s">%2$s</option>';
     }
-    $string_options .= sprintf($out, $option, $option);
+    $string_options .= sprintf($out, esc_attr($option), esc_html($option));
 }
 $output = sprintf($output, $string_options);
 

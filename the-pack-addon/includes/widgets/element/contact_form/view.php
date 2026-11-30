@@ -1,11 +1,11 @@
 <?php
 
+// Only the document and widget IDs go to the browser. The recipient, subject
+// and messages are read from the saved widget settings on the server.
+$tp_document = \Elementor\Plugin::$instance->documents->get_current();
 $options = [
-    'email' => encrypt_string($settings['emailto']),
-    'success' => esc_attr($settings['success']),
-    'fail' => esc_attr($settings['fail']),
-    'error' => esc_attr($settings['error']),
-    'subject' => esc_attr($settings['emailsub']),
+    'post_id' => $tp_document ? $tp_document->get_main_id() : get_the_ID(),
+    'widget_id' => $this->get_id(),
 ];
 
 $content = '';

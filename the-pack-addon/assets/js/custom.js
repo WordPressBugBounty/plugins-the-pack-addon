@@ -897,17 +897,11 @@
                     });
                 });
 
-                mf.push({ 
-                    'to': settings['email'],
-                    'success_msg': settings['success'],
-                    'fail_msg': settings['fail'],
-                    'error_msg': settings['error'],
-                    'subject': settings['subject'],
-                });
-
                 var data = {
                     'action': 'tp_process_form',
                     'data': mf,
+                    'post_id': settings['post_id'],
+                    'widget_id': settings['widget_id'],
                     'nonce': tp_loadmore_params.nonce,
                 };
 

@@ -2,8 +2,8 @@
 Contributors: webangon
 Tags:addons, elementor, elementor widgets, header footer,template library
 Requires at least: 5.0
-Tested up to: 6.9
-Stable tag: 2.1.7
+Tested up to: 7.1
+Stable tag: 2.1.8
 Requires PHP: 7.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -83,8 +83,17 @@ It's due to your server PHP settings. Increase your server PHP memory limit from
 * PHP memory_limit = 512M
 * max_execution_time = 300
 
+= Can you build a custom feature or a whole site with The Pack? =
+
+Yes. I wrote The Pack, and I also take on paid custom work: new features built as a small add-on, full sites and stores, and migrations. [Tell me what you need](https://webangon.com/hire/?utm_source=wporg&utm_medium=readme&utm_campaign=the-pack-addon) and I reply within one working day.
+
 
 == Changelog ==
+
+= 2.1.8 =
+* Security: Fixed unauthenticated arbitrary email sending through the Contact Form widget (`tp_process_form` AJAX action). The recipient, subject and response messages are no longer sent from the browser; the server reads them from the saved widget settings.
+* Security: Contact form submissions are checked against the configured fields, values are escaped in the email body, recipients are validated with `is_email()`, and submissions are rate limited per visitor.
+* Security: Escaped contact form field labels, placeholders and select options on output.
 
 = 2.1.7 =
 * Security: Fixed an authenticated (Subscriber+) stored XSS in the popup display-settings save action. The `lakit_popup_save_display_settings` editor action now verifies that the target is a popup document and that the current user is allowed to edit it before saving its trigger/timing settings.
@@ -96,6 +105,9 @@ It's due to your server PHP settings. Increase your server PHP memory limit from
 
 
 == Upgrade Notice ==
+
+= 2.1.8 =
+Security release. Fixes unauthenticated email sending through the Contact Form widget. Update immediately.
 
 = 2.1.7 =
 Security release. Fixes an authenticated stored XSS in the popup module. Update immediately.
